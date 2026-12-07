@@ -11,9 +11,7 @@ A simple command-line application built with Python that fetches and displays th
 - Tracks repository stars, issue activities, repository creation, and forks.
 - Handles common errors, including invalid usernames, API rate limits, network failures, and request timeouts.
 - Uses only Python's standard library. No external dependencies required.
-
 ## Requirements
-
 - Python 3.9 or later
 - Internet connection
 
