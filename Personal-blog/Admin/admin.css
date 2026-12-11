@@ -1,0 +1,43 @@
+.blogstart {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    max-width: 600px;
+    margin: 0 auto;
+    align-items: center;
+    gap: 10px;
+}
+@font-face {
+  font-family: "Virgil";
+  src: url("https://excalidraw.com/Virgil.woff2") format("woff2");
+}
+body {
+  font-family: "Virgil", cursive;
+}
+.Articlepage {
+    max-width: 700px;
+    margin: 40px auto; 
+    padding: 20px;
+}
+.textbtn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: gray;
+    cursor: pointer;
+    font-size: 16px;
+    font-family: "Virgil";
+}
+.box {
+    border: 1px solid black;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+.btn {
+    background-color: none;
+    border: black;
+    color: black;
+    font-size: 25px;
+    font-family: "Virgil";
+    margin-left: 400px;
+}
