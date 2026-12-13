@@ -1,5 +1,17 @@
 let blogData = [];
-fetch("../data/blog.json").then(response => response.json()).then(data =>{
+async function Delete(i){
+    const response = await fetch("http://localhost:3000/api/articles" , {
+        method: "DELETE",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({index : i})
+    })
+        if (response.ok) {
+            location.reload();
+        } else {
+            alert("Delete failed");
+        }
+    }
+fetch("/api/articles").then(response => response.json()).then(data =>{
     blogData = data
     const articlecontainer = document.getElementById("blogs");
     if (articlecontainer){
@@ -8,11 +20,12 @@ fetch("../data/blog.json").then(response => response.json()).then(data =>{
                 <div class="blogstart" style = "font-size: 20px">
                 <p>${data[i].title}</p>
                 <button class = "textbtn" style="color : gray" onclick = "edit(${i})">Edit</button>
-                <button class = "textbtn" style="color : gray">Delete</button>
+                <button onclick = "Delete(${i})" class = "textbtn" style="color : gray">Delete</button>
                 </div>
             `
         }
     }
+    
     const edi = document.getElementById("foredit");
     if (edi){
         const params = new URLSearchParams(window.location.search);
@@ -26,7 +39,7 @@ fetch("../data/blog.json").then(response => response.json()).then(data =>{
         `
         const ed = document.getElementById("edit");
         if (ed){
-            ed.addEventListener("click" , () =>
+            ed.addEventListener("click" , async function (e)
                 {
                     alert("did it")
                     const params = new URLSearchParams(window.location.search);
@@ -34,9 +47,16 @@ fetch("../data/blog.json").then(response => response.json()).then(data =>{
                     const title = document.getElementById("title").value;
                     const content = document.getElementById("content").value;
                     const date = document.getElementById("date").value;
-                    blogData[index].title = title;
-                    blogData[index].content = content;
-                    blogData[index].date = date;
+                    const response = await fetch("http://localhost:3000/api/articles" , {
+                        method: "PUT",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({
+                            title: title,
+                            content: content,
+                            date: date,
+                            index : index
+                        })
+                    })
                 }
             );
         }
@@ -56,13 +76,19 @@ if (add){
 }
 const publish = document.getElementById("publish");
 if (publish){
-    publish.addEventListener("click" , function(){
+    publish.addEventListener("click" , async function (e){
         const title = document.getElementById("title").value;
         const content = document.getElementById("content").value;
         const date = document.getElementById("date").value;
         alert("Update button clicked!");
-        blogData.push({
-            title : title, content : content ,date:date 
+        const response = await fetch("http://localhost:3000/api/articles" , {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                title: title,
+                content: content,
+                date: date
+            })
         })
     })
 }
