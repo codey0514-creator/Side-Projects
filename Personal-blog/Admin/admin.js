@@ -1,7 +1,5 @@
 let blogData = [];
-const today = new Date();
-const date = today.toISOString().slice(0, 10);   // "2026-12-11"
-fetch("../Guest/blog.json").then(response => response.json()).then(data =>{
+fetch("../data/blog.json").then(response => response.json()).then(data =>{
     blogData = data
     const articlecontainer = document.getElementById("blogs");
     if (articlecontainer){
@@ -20,15 +18,10 @@ fetch("../Guest/blog.json").then(response => response.json()).then(data =>{
         const params = new URLSearchParams(window.location.search);
         const index = Number(params.get("index"));
         edi.innerHTML = `
-            <div class="blogstart">
-            <p style="font-size: 30px;">Update Article</p>
-            </div>
-            <div class = "box" style="width: 600px;" contenteditable="true">
-                ${blogData[index].title}
-            </div>
-            <div class="box" style=" width: 600px; height: 500px;" contenteditable="true">
-                ${blogData[index].content}
-            </div>
+            <div class="blogstart" style="font-size: 25px; margin-left : 650px">Update Article</div>
+            <input style="height: 100px;" type="text" id="title" class="box" value="${blogData[index].title}" required >
+            <textarea id="content" class="box" rows="18" required >${blogData[index].content}</textarea>
+            <input style="height: 100px;" type="date" id="date" class="box" value="${blogData[index].date}" required>
             <button id="edit" class="btn">Update</button>
         `
         const ed = document.getElementById("edit");
@@ -38,8 +31,9 @@ fetch("../Guest/blog.json").then(response => response.json()).then(data =>{
                     alert("did it")
                     const params = new URLSearchParams(window.location.search);
                     const index = Number(params.get("index"));
-                    const title = document.querySelectorAll(".box")[0].innerText;
-                    const content = document.querySelectorAll(".box")[1].innerText;
+                    const title = document.getElementById("title").value;
+                    const content = document.getElementById("content").value;
+                    const date = document.getElementById("date").value;
                     blogData[index].title = title;
                     blogData[index].content = content;
                     blogData[index].date = date;
@@ -63,11 +57,12 @@ if (add){
 const publish = document.getElementById("publish");
 if (publish){
     publish.addEventListener("click" , function(){
-        const title = document.querySelectorAll(".box")[0].innerText;
-        const content = document.querySelectorAll(".box")[1].innerText;
+        const title = document.getElementById("title").value;
+        const content = document.getElementById("content").value;
+        const date = document.getElementById("date").value;
         alert("Update button clicked!");
         blogData.push({
-            title : title, content : content
+            title : title, content : content ,date:date 
         })
     })
 }

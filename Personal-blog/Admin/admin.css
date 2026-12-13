@@ -28,10 +28,13 @@ body {
     font-family: "Virgil";
 }
 .box {
+    display: block;          /* Forces each input onto its own line and enables auto-centering */
     border: 1px solid black;
     padding: 20px;
-    margin: 20px auto;
+    margin: 30px auto;       /* 30px = vertical space between boxes; auto = centers horizontally */
     border-radius: 10px;
+    width: 800px;
+    box-sizing: border-box;
 }
 .btn {
     background-color: none;
@@ -39,5 +42,5 @@ body {
     color: black;
     font-size: 25px;
     font-family: "Virgil";
-    margin-left: 400px;
+    margin-left: 700px;
 }

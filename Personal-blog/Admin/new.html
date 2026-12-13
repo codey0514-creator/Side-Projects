@@ -8,9 +8,16 @@
     <title>Document</title>
 </head>
 <body>
-    <div class="blogstart" style="font-size: 30px;">New Article</div>
-    <div class = "box" style="width: 600px; " contenteditable="true">Article title</div>
-    <div class = "box" style="width: 600px; height: 500px;" contenteditable="true">Content</div>
+    <div class="blogstart" style="font-size: 30px; margin-left: 650px;">New Article</div>
+    <input style="height: 100px;" type="text" id="title" class="box" placeholder="Enter article title" required >
+    <textarea
+    id="content"
+    class="box"
+    placeholder="Write your article here..."
+    rows="18"
+    required
+></textarea>
+    <input style="height: 100px;" type="date" id="date" class="box" placeholder="Write date here" required>
     <button id = "publish" class = "btn" style="font-size: 30px;"> Publish</button>
 </body>
 </html>

@@ -2,7 +2,7 @@ function blogpage(index){
     window.location.href = `article.html?index=${index}`;
 }
 
-fetch("./blog.json").then(response => response.json()).then(data => {
+fetch("../data/blog.json").then(response => response.json()).then(data => {
 const articlecontainer = document.getElementById("blog");
 if (articlecontainer) {
     const params = new URLSearchParams(window.location.search);
