@@ -1,6 +1,6 @@
 let blogData = [];
 async function Delete(i){
-    const response = await fetch("http://localhost:3000/api/articles" , {
+    const response = await fetch("/api/articles" , {
         method: "DELETE",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({index : i})
@@ -47,7 +47,7 @@ fetch("/api/articles").then(response => response.json()).then(data =>{
                     const title = document.getElementById("title").value;
                     const content = document.getElementById("content").value;
                     const date = document.getElementById("date").value;
-                    const response = await fetch("http://localhost:3000/api/articles" , {
+                    const response = await fetch("/api/articles" , {
                         method: "PUT",
                         headers: {"Content-Type": "application/json"},
                         body: JSON.stringify({
@@ -57,6 +57,12 @@ fetch("/api/articles").then(response => response.json()).then(data =>{
                             index : index
                         })
                     })
+                    if (response.ok){
+                        window.location.href = "admin.html";
+                    }
+                    else {
+                        alert("edit failed");
+                    }
                 }
             );
         }
@@ -81,7 +87,7 @@ if (publish){
         const content = document.getElementById("content").value;
         const date = document.getElementById("date").value;
         alert("Update button clicked!");
-        const response = await fetch("http://localhost:3000/api/articles" , {
+        const response = await fetch("/api/articles" , {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify({
@@ -90,5 +96,11 @@ if (publish){
                 date: date
             })
         })
+        if (response.ok){
+            window.location.href = "admin.html";
+        }
+        else {
+            alert("Update failed")
+        }
     })
 }
