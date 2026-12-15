@@ -2,6 +2,31 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const filePath = path.join(__dirname, "data", "blog.json");
+
+
+const crypto = require("crypto");
+const sessions = new Map();
+
+function isAuthenticated(req) {
+
+    const cookies = req.headers.cookie || "";
+
+    const sessionCookie = cookies
+        .split(";")
+        .map(cookie => cookie.trim())
+        .find(cookie => cookie.startsWith("sid="));
+
+    if (!sessionCookie) {
+        return false;
+    }
+
+    const sessionId = sessionCookie.slice(4);
+
+    return sessions.has(sessionId);
+}
+
+
+
 const server = http.createServer((req , res) => {
         const { pathname } = new URL(req.url, "http://localhost");
     // GET the articles
@@ -33,7 +58,16 @@ const server = http.createServer((req , res) => {
             res.writeHead(403);
             return res.end("Forbidden");
         }
-
+        const isLoginPage = pathname === "/Admin/login.html";
+        const isAdminPage =
+            pathname.startsWith("/Admin/") &&
+            pathname.endsWith(".html");
+        if (isAdminPage && !isLoginPage && !isAuthenticated(req)) {
+            res.writeHead(302, {
+                Location: "/Admin/login.html"
+            });
+            return res.end();
+        }
         fs.readFile(requestedFile, (err, content) => {
             if (err) {
                 res.writeHead(404);
@@ -74,6 +108,51 @@ const server = http.createServer((req , res) => {
                 }
             });
         }
+    if (req.method === "POST" && req.url === "/api/login"){
+        let body = "";
+        req.on("data" , (chunk) =>{
+            body += chunk;
+        });
+        req.on("end" , () => {
+            try {
+                const { username, password } = JSON.parse(body);
+                const user = process.env.ADMIN_USERNAME;
+                const pass = process.env.ADMIN_PASSWORD;
+                if (username === user && pass === password){
+                    const sessionId = crypto.randomBytes(32).toString("hex");
+                    sessions.set(sessionId, {
+                        createdAt: Date.now()
+                    });
+                    res.writeHead(200, {
+                        "Content-Type": "application/json",
+                        "Set-Cookie": `sid=${sessionId}; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600`
+                    });
+
+                    return res.end(JSON.stringify({
+                        message: "Login successful"
+                    }));
+                }
+                else {
+                    res.writeHead(401, {
+                        "Content-Type": "application/json"
+                    });
+
+                    return res.end(JSON.stringify({
+                        error: "Incorrect username or password"
+                    }));
+                }
+            }
+            catch (err) {
+                console.error(err);
+                res.writeHead(400, {
+                    "Content-Type": "application/json"
+                });
+                res.end(JSON.stringify({
+                    error: "Invalid login request"
+                }));
+            }
+        })
+    }
     if (req.method === "POST" && req.url === "/api/articles" ){
         let body = "";
         req.on("data", (chunk) => {

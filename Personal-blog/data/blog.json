@@ -1,7 +1,7 @@
 [
   {
-    "title": "My First Article",
-    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.I have this at the end.",
+    "title": "My First Article is it?",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.I have this at the end.i have edited here too.",
     "date": "2024-08-07"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
     "title": "Ninth Article",
-    "date": "2024-07-01",
-    "content": "This is the ninth article on the blog. It is a short sample post that you can replace with your own writing whenever you are ready."
+    "content": "This is the ninth article on the blog. It is a short sample post that you can replace with your own writing whenever you are ready.I am editing this rn.",
+    "date": "2024-07-01"
   }
 ]

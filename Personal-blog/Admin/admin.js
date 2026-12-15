@@ -80,6 +80,28 @@ if (add){
         () => {window.location.href = `new.html`;}
     );
 }
+const log = document.getElementById("logged");
+if (log){
+    log.addEventListener("click" , async function (e){
+        const name = document.getElementById("user").value;
+        const password = document.getElementById("pass").value;
+        alert("he checked it");
+        const response = await fetch("/api/login" , {
+            method : "POST" ,
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username : name,
+                password : password,
+            })
+        })
+        if (response.ok){
+            window.location.href = "admin.html";
+        }
+        else {
+            alert("Login failed")
+        }
+    })
+}
 const publish = document.getElementById("publish");
 if (publish){
     publish.addEventListener("click" , async function (e){
